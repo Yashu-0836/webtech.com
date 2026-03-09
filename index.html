@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE | Modern Real Estate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-bg: #1a1a1a;
+            --glass: rgba(255, 255, 255, 0.1);
+            --transition: all 0.5s ease-in-out;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+
+        body { background-color: var(--dark-bg); color: white; overflow-x: hidden; }
+
+        /* Background Slider */
+        .bg-slider {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            z-index: -2; filter: brightness(0.4);
+            transition: var(--transition);
+            background-size: cover; background-position: center;
+        }
+
+        /* Nav */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; position: fixed; width: 100%; z-index: 100;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(10px);
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: white; text-decoration: none; }
+        .logo span { color: var(--primary-gold); }
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links a { text-decoration: none; color: white; font-size: 0.85rem; text-transform: uppercase; transition: 0.3s; cursor: pointer; }
+        .nav-links a:hover { color: var(--primary-gold); }
+
+        /* Sections Handling */
+        section { display: none; min-height: 100vh; padding: 120px 8% 60px; animation: fadeIn 0.8s ease; }
+        section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hero Section */
+        #home { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5rem); margin-bottom: 20px; }
+
+        /* Property Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .card { background: var(--glass); border-radius: 15px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); background: rgba(255,255,255,0.15); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .price { color: var(--primary-gold); font-weight: bold; font-size: 1.2rem; }
+
+        /* Forms (Agent & Login) */
+        .glass-form {
+            max-width: 500px; margin: 0 auto; background: var(--glass);
+            padding: 40px; border-radius: 20px; backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 8px; font-size: 0.8rem; color: var(--primary-gold); }
+        .input-group input, .input-group textarea {
+            width: 100%; padding: 12px; background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; color: white; outline: none;
+        }
+        .btn {
+            background: var(--primary-gold); color: #1a1a1a; border: none;
+            padding: 15px 30px; border-radius: 5px; font-weight: 700; width: 100%; cursor: pointer;
+        }
+
+        /* About Page */
+        .about-container { display: flex; gap: 50px; align-items: center; flex-wrap: wrap; }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-text h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px; }
+
+        /* Login Modal */
+        .login-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: none; justify-content: center;
+            align-items: center; z-index: 1001;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-slider" id="bgSlider"></div>
+
+    <nav>
+        <a href="#" onclick="showSection('home')" class="logo">LUXE<span>STATE</span></a>
+        <ul class="nav-links">
+            <li><a onclick="showSection('home')">Home</a></li>
+            <li><a onclick="showSection('properties')">Properties</a></li>
+            <li><a onclick="showSection('agents')">Become an Agent</a></li>
+            <li><a onclick="showSection('about')">About Us</a></li>
+            <li><a onclick="toggleLogin()" style="color: var(--primary-gold);">Login</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="active">
+        <h1 class="hero-h1">Find Your Sanctuary.</h1>
+        <p>A legacy of luxury, curated for the modern world.</p>
+        <br>
+        <button class="btn" style="max-width: 200px;" onclick="showSection('properties')">View Listings</button>
+    </section>
+
+    <section id="properties">
+        <h2 style="font-family: 'Playfair Display'; font-size: 2.5rem; text-align: center;">Featured Estates</h2>
+        <div class="grid">
+            <div class="card" onclick="toggleLogin()"> <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500" alt="Villa">
+                <div class="card-content">
+                    <h3>The Glass Pavilion</h3>
+                    <p>Malibu, California</p>
+                    <p class="price">$4,250,000</p>
+                </div>
+            </div>
+            <div class="card" onclick="toggleLogin()">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=500" alt="Mansion">
+                <div class="card-content">
+                    <h3>Golden Gate Manor</h3>
+                    <p>San Francisco, CA</p>
+                    <p class="price">$6,100,000</p>
+                </div>
+            </div>
+            <div class="card" onclick="toggleLogin()">
+                <img src="https://images.unsplash.com/photo-1600607687940-4e524cb35a36?auto=format&fit=crop&w=500" alt="Penthouse">
+                <div class="card-content">
+                    <h3>Skyline Penthouse</h3>
+                    <p>New York, NY</p>
+                    <p class="price">$2,850,000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="agents">
+        <div class="glass-form">
+            <h2 style="text-align: center; margin-bottom: 20px;">Agent Registration</h2>
+            <form id="agentForm">
+                <div class="input-group">
+                    <label>FULL NAME</label>
+                    <input type="text" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>LICENSE NUMBER</label>
+                    <input type="text" placeholder="RE-123456789">
+                </div>
+                <div class="input-group">
+                    <label>WHY JOIN LUXE?</label>
+                    <textarea rows="4" placeholder="Tell us about your experience..."></textarea>
+                </div>
+                <button type="button" class="btn" onclick="alert('Application Sent!')">SUBMIT APPLICATION</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>Our Story</h2>
+                <p>Founded in 1998, LUXE STATE began with a single mission: to redefine the meaning of "home." We don't just sell properties; we find the backdrop for your life's greatest moments.</p>
+                <br>
+                <p>With a global network of elite agents, we provide unparalleled access to the world's most exclusive real estate listings, from private islands to historic urban estates.</p>
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600" style="width:100%; border-radius: 20px; filter: grayscale(50%);">
+            </div>
+        </div>
+    </section>
+
+    <div class="login-overlay" id="loginModal">
+        <div class="login-card glass-form" style="position:relative;">
+            <span style="position:absolute; top:10px; right:20px; cursor:pointer; font-size:1.5rem;" onclick="toggleLogin()">&times;</span>
+            <h2 style="margin-bottom:20px;">Secure Login</h2>
+            <div class="input-group">
+                <label>EMAIL</label>
+                <input type="email" placeholder="email@example.com">
+            </div>
+            <div class="input-group">
+                <label>PASSWORD</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button class="btn" onclick="alert('Welcome Back!')">LOGIN</button>
+        </div>
+    </div>
+
+    <script>
+        // Navigation Logic
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // Background Slider
+        const images = [
+            'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920',
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920',
+            'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920'
+        ];
+        let idx = 0;
+        function changeBg() {
+            document.getElementById('bgSlider').style.backgroundImage = `url('${images[idx]}')`;
+            idx = (idx + 1) % images.length;
+        }
+        changeBg(); setInterval(changeBg, 5000);
+
+        // Login Toggle
+        function toggleLogin() {
+            const modal = document.getElementById('loginModal');
+            modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+        }
+    </script>
+</body>
+</html>
